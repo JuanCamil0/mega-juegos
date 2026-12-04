@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Platform {
+  PS5
+  XBOX
+  SWITCH
+}
+
+enum TransactionStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  ERROR
+  VOIDED
+  INDETERMINATE
+}
+
+enum ReservationStatus {
+  RESERVED
+  CONFIRMED
+  RELEASED
+}
+
+model Product {
+  id           String        @id
+  name         String
+  platform     Platform
+  description  String
+  price        Int
+  stock        Int
+  imageUrl     String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+}
+
+model Transaction {
+  /// UUID generado por el cliente antes del checkout; también es la referencia enviada al proveedor.
+  id                String            @id @db.Uuid
+  /// SHA-256 de producto, cantidad, cuotas, total esperado, cliente y envío para detectar cambios bajo un mismo ID.
+  requestHash       String
+  /// SHA-256 único del token de aceptación de términos, usado para impedir su reutilización.
+  termsTokenHash    String            @unique
+  /// SHA-256 único del token de autorización de datos personales, usado para impedir su reutilización.
+  personalTokenHash String            @unique
+  /// Identificador asignado por el proveedor, distinto del UUID local; puede faltar si el resultado es incierto.
+  providerId        String?           @unique
+  /// Estado local o informado por el proveedor; INDETERMINATE no implica rechazo.
+  status            TransactionStatus @default(INDETERMINATE)
+  /// Estado de la reserva de inventario: reservada, confirmada o liberada.
+  reservationStatus ReservationStatus @default(RESERVED)
+  /// Subtotal de productos en centavos de COP, sin tarifas.
+  amountInCents     Int
+  /// Tarifa base en centavos de COP.
+  baseFeeInCents    Int
+  /// Tarifa de envío en centavos de COP.
+  deliveryInCents   Int
+  /// Total cobrado o solicitado en centavos de COP, incluidas las tarifas.
+  totalInCents      Int
+  /// Moneda del pago; actualmente COP.
+  currency          String            @default("COP")
+  /// Cantidad reservada del producto.
+  quantity          Int
+  /// Número de cuotas solicitado para el pago con tarjeta.
+  installments      Int
+  /// ID del producto asociado a la reserva.
+  productId         String
+  product           Product           @relation(fields: [productId], references: [id])
+  /// Datos de contacto del comprador guardados como JSON, sin datos de tarjeta.
+  customer          Json
+  /// Datos de envío guardados como JSON.
+  delivery          Json
+  /// Fecha de la siguiente consulta automática; null indica que no está programada.
+  nextCheckAt       DateTime?
+  /// Vencimiento del bloqueo temporal para evitar consultas simultáneas al proveedor.
+  checkLeaseUntil   DateTime?
+  /// Número de fallos consecutivos de consulta automática.
+  checkAttempts     Int               @default(0)
+  /// Fecha de creación de la orden.
+  createdAt         DateTime          @default(now())
+  /// Fecha de última actualización de la orden.
+  updatedAt         DateTime          @updatedAt
+
+  @@index([status, nextCheckAt])
+}

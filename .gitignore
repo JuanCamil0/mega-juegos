@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output and generated coverage/type-check artifacts
+dist/
+dist-ssr/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Local environment files and credentials; keep the example templates
+.env
+.env.*
+!.env.example
+
+# Logs and local caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.cache/
+.vite/
+
+# Locally installed AI-agent skill bundles
+.agents/
+.claude/
+
+# Editor and operating-system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+desktop.ini
