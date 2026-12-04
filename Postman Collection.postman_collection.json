@@ -1,0 +1,323 @@
+{
+  "info": {
+    "_postman_id": "6cd2e6b4-7961-4543-ab58-e5c629820431",
+    "name": "Postman Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3500019"
+  },
+  "item": [
+    {
+      "name": "Mega Juegos API",
+      "item": [
+        {
+          "name": "checkBackendHealth",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getProducts",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getProduct",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/products/xbox-gears",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "products",
+                "xbox-gears"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createTransaction",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderId\": \"dbd8ee89-6693-4afb-b3d7-6e6e1825be77\",\r\n    \"productId\": \"ps5-spider\",\r\n    \"quantity\": 1,\r\n    \"installments\": 1,\r\n    \"expectedTotalInCents\": 30390000,\r\n    \"cardToken\": \"tok_stagtest_5113_7F49BB66383Edc8143a9E1f37C8C9c83\",\r\n    \"consentSessionId\": \"54145a72-63a2-4b20-8b1b-f46c9ab378ce\",\r\n    \"acceptedTerms\": true,\r\n    \"acceptedPersonalData\": true,\r\n    \"customer\": {\r\n        \"name\": \"camilo\",\r\n        \"email\": \"camilo@camilo.com\",\r\n        \"phone\": \"256\",\r\n        \"document\": \"1125\"\r\n    },\r\n    \"delivery\": {\r\n        \"address\": \"calle\",\r\n        \"city\": \"medellin\",\r\n        \"region\": \"antioquia\",\r\n        \"postalCode\": \"0500\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/checkouts",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "checkouts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getTransaction",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/transactions/4ec8ce57-1047-4549-92ec-830f94f8d4a3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "transactions",
+                "4ec8ce57-1047-4549-92ec-830f94f8d4a3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getConsentDocuments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/checkout-consent",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "checkout-consent"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Wompi API",
+      "item": [
+        {
+          "name": "getAcceptanceTokens",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-merchant-public-key",
+                "value": "pub_stagtest_g2u0HQd3ZMh05hsSgTS2lUV8t3s4mOt7",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "getAcceptanceTokens",
+              "host": [
+                "getAcceptanceTokens"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getTokenizedCreditCard",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_08ni}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "default",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"number\": \"4242424242424242\", // Número de la tarjeta\r\n  \"cvc\": \"123\", // Código de seguridad de la tarjeta (3 o 4 dígitos según corresponda)\r\n  \"exp_month\": \"08\", // Mes de expiración (string de 2 dígitos)\r\n  \"exp_year\": \"28\", // Año expresado current 2 dígitos\r\n  \"card_holder\": \"José Pérez\" // Nombre del tarjetahabiente\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api-sandbox.co.uat.wompi.dev/v1/tokens/cards",
+              "protocol": "https",
+              "host": [
+                "api-sandbox",
+                "co",
+                "uat",
+                "wompi",
+                "dev"
+              ],
+              "path": [
+                "v1",
+                "tokens",
+                "cards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "makePayment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_01t1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  //Required fields\r\n  \"acceptance_token\": \"{{json_web_token_06gs}}\",\r\n  \"amount_in_cents\": 3000000, //Monto de la transacción en centavos. Por ejemplo, 10000 = $100 COP\r\n  \"currency\": \"COP\",\r\n  \"customer_email\": \"example@wompi.co\",\r\n  \"payment_method\": {\r\n    \"type\": \"CARD\",\r\n    \"token\": \"tok_stagtest_5113_9e90E6c646545613d79870e43a2edE13\",\r\n    \"installments\": 1\r\n  },\r\n  \"reference\": \"7626e453-1302-488e-8b11-c409e07d72a1\",\r\n  \"signature\": \"eb95f248bbb24c62047d75c91b62bc370e41b5ea8f0e23b899b90efb1002d39a\",\r\n\r\n  \r\n  \r\n  //Optional fields\r\n  \"redirect_url\": \"https://mitienda.com.co/pago/resultado\",\r\n  \"customer_data\": {\r\n    \"phone_number\": \"573307654321\",\r\n    \"full_name\": \"Juan Alfonso Pérez Rodríguez\",\r\n    \"legal_id\": \"1234567890\",\r\n    \"legal_id_type\": \"CC\"\r\n  },\r\n  \"shipping_address\": {\r\n    \"address_line_1\": \"Calle 34 # 56 - 78\",\r\n    \"address_line_2\": \"Apartamento 502, Torre I\",\r\n    \"country\": \"CO\",\r\n    \"region\": \"Cundinamarca\",\r\n    \"city\": \"Bogotá\",\r\n    \"name\": \"Pepe Perez\",\r\n    \"phone_number\": \"573109999999\",\r\n    \"postal_code\": \"111111\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api-sandbox.co.uat.wompi.dev/v1/transactions",
+              "protocol": "https",
+              "host": [
+                "api-sandbox",
+                "co",
+                "uat",
+                "wompi",
+                "dev"
+              ],
+              "path": [
+                "v1",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getPaymentDetails",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_01t1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api-sandbox.co.uat.wompi.dev/v1/transactions/15113-1796309560-19916",
+              "protocol": "https",
+              "host": [
+                "api-sandbox",
+                "co",
+                "uat",
+                "wompi",
+                "dev"
+              ],
+              "path": [
+                "v1",
+                "transactions",
+                "15113-1796309560-19916"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_01t1",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_08ni",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_06gs",
+      "secret": true
+    }
+  ]
+}
