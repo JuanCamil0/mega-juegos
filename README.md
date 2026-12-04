@@ -86,11 +86,6 @@ transacción al proveedor configurado.
 
 - [`frontend/`](./frontend/): interfaz React, Redux y Vite.
 - [`backend/`](./backend/): API NestJS, lógica de compra y conexión con PostgreSQL.
-- [`GUIA_DESDE_CERO.md`](./GUIA_DESDE_CERO.md): visión general y recorrido del proyecto.
-- [`FRONTEND_DOCUMENTACION_TECNICA.md`](./FRONTEND_DOCUMENTACION_TECNICA.md):
-  estado, formulario, pago y pruebas del frontend.
-- [`Guia_backend.md`](./Guia_backend.md): componentes y flujo del backend.
-- [`PLAN_INTEGRACION_WOMPI.md`](./PLAN_INTEGRACION_WOMPI.md): plan y estado de verificación.
 
 ### Modelo de datos
 
@@ -242,6 +237,4 @@ Resultados de cobertura medidos con la configuración actual:
 | Backend (unitarias) | 87,95% | 84,29% | 90,38% | 91,89% |
 | Frontend (archivos incluidos por Vitest) | 88,13% | 85,66% | 87,65% | 92,39% |
 
-Las pruebas usan Vitest, aunque el enunciado original menciona Jest. El resultado del frontend refleja los archivos incluidos en su configuración actual, no necesariamente todos sus archivos fuente.
-
-Las pruebas con mocks y la simulación no sustituyen una prueba controlada con credenciales sandbox válidas. No utilices datos de tarjetas reales.
+Las pruebas usan Vitest. Las pruebas con mocks y la simulación no sustituyen una prueba controlada con credenciales sandbox válidas. No utilices datos de tarjetas reales.
