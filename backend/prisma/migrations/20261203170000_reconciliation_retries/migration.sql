@@ -1,0 +1,1 @@
+ALTER TABLE "Transaction" ADD COLUMN "checkAttempts" INTEGER NOT NULL DEFAULT 0;
